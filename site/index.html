@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b0c0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Prøv klippet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30a24 24 0 0 1 48 0v30z' fill='%231b0c0e' stroke='%23d4af66' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pass" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-keep" viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-keep-fill" viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z" fill="currentColor"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7H5V3M5.4 7A8 8 0 1 1 4 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.6 7.2 7.5 8.4-4.9 1.3-6.9 3.8-7.5 8.6-.6-4.8-2.6-7.3-7.5-8.6 4.9-1.2 6.9-3.8 7.5-8.4z" fill="currentColor"/><path d="M19 15.5c.25 1.7 1 2.6 2.7 3-1.7.4-2.45 1.3-2.7 3-.25-1.7-1-2.6-2.7-3 1.7-.4 2.45-1.3 2.7-3z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <video id="video" playsinline muted autoplay></video>
+
+  <!-- Welcome -->
+  <section class="screen welcome is-active" id="welcome" aria-labelledby="welcomeTitle">
+    <p class="shopmark gilt" data-shop-name></p>
+    <div class="mirror mirror--hero">
+      <div class="board">
+        <ul class="board-list" id="boardList"></ul>
+      </div>
+      <div class="glass-sheen" aria-hidden="true"></div>
+    </div>
+    <div class="welcome-copy">
+      <h1 id="welcomeTitle">Se dit nye klip, før saksen gør.</h1>
+      <p class="lede">Swipe gennem hele menuen, direkte på dit eget ansigt. Når et klip sidder lige i skabet, laver vi det som et rigtigt foto.</p>
+    </div>
+    <div class="member-card" id="memberCard" hidden>
+      <p class="member-name"><span class="gilt" id="memberClub"></span><span class="member-role">Medlem</span></p>
+      <p class="member-perk" id="memberPerk"></p>
+    </div>
+    <div class="welcome-actions">
+      <button class="btn btn-gilt" id="btnStart" type="button">Åbn spejlet</button>
+      <label class="btn-text" for="photoInput">Brug et foto i stedet</label>
+      <p class="fine" id="welcomeNote">Du kan prøve frisurerne i denne offentlige demo. AI-foto er ikke aktiveret her.</p>
+    </div>
+  </section>
+
+  <!-- Try-on -->
+  <section class="screen tryon" id="tryon" aria-label="Prøv klip">
+    <header class="topbar">
+      <p class="topbar-shop gilt" data-shop-name></p>
+      <div class="topbar-actions">
+        <label class="chip chip-photo" for="photoInput" id="btnChangePhoto" hidden>Skift foto</label>
+        <button class="chip" id="btnPicks" type="button" aria-label="Dine favoritter">
+          <svg aria-hidden="true"><use href="#i-keep"/></svg>
+          <span id="picksCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="progress" id="progress" role="img"></div>
+
+    <div class="deck" id="deck">
+      <div class="deck-ghost" aria-hidden="true"></div>
+      <div class="deck-end" id="deckEnd" hidden>
+        <p class="deck-end-title">Det var hele menuen.</p>
+        <p class="deck-end-sub" id="deckEndSub"></p>
+        <button class="btn btn-gilt" id="btnEndPicks" type="button">Se dine favoritter</button>
+        <button class="btn-text" id="btnRestart" type="button">Start forfra</button>
+      </div>
+    </div>
+
+    <nav class="controls" aria-label="Handlinger">
+      <button class="ctl ctl-sm" id="btnUndo" type="button" aria-label="Gå et klip tilbage"><svg><use href="#i-undo"/></svg></button>
+      <button class="ctl ctl-pass" id="btnPass" type="button" aria-label="Spring over"><svg><use href="#i-pass"/></svg></button>
+      <button class="ctl ctl-render" id="btnRender" type="button"><svg aria-hidden="true"><use href="#i-spark"/></svg><span>AI-foto</span><span class="ctl-count" id="aiLeft" hidden></span></button>
+      <button class="ctl ctl-keep" id="btnKeep" type="button" aria-label="Gem"><svg><use href="#i-keep"/></svg></button>
+      <button class="ctl ctl-sm" id="btnColour" type="button" aria-label="Hårfarve"><span class="swatch-dot" id="colourDot"></span></button>
+    </nav>
+  </section>
+
+  <!-- Studio: the AI render -->
+  <section class="screen studio" id="studio" aria-label="AI-foto">
+    <header class="studio-bar">
+      <button class="icon-btn" id="btnStudioBack" type="button" aria-label="Tilbage til spejlet"><svg><use href="#i-back"/></svg></button>
+      <p class="studio-title" id="studioTitle"></p>
+      <span class="icon-btn-spacer"></span>
+    </header>
+    <div class="studio-frame" id="studioFrame">
+      <img class="shot shot-before" id="shotBefore" alt="Dit foto før klippet">
+      <img class="shot shot-after" id="shotAfter" alt="">
+      <div class="polish" aria-hidden="true"></div>
+      <div class="compare" id="compare" hidden>
+        <div class="compare-line" id="compareLine"><span class="compare-knob"></span></div>
+        <span class="compare-label compare-label-before">Før</span>
+        <span class="compare-label compare-label-after">Efter</span>
+      </div>
+    </div>
+    <div class="studio-foot">
+      <div class="studio-status" id="studioStatus" aria-live="polite">
+        <p class="status-line" id="statusLine"></p>
+        <p class="status-sub" id="statusSub"></p>
+      </div>
+      <div class="studio-actions" id="studioActions" hidden>
+        <button class="btn btn-gilt" id="btnSave" type="button">Gem foto</button>
+        <a class="btn btn-ghost" id="btnBook" target="_blank" rel="noopener" hidden>Book dette klip</a>
+        <button class="btn-text" id="btnAnother" type="button">Prøv et andet klip</button>
+      </div>
+      <div class="studio-error" id="studioError" hidden>
+        <p id="studioErrorText"></p>
+        <button class="btn btn-gilt" id="btnRetry" type="button">Prøv igen</button>
+        <button class="btn-text" id="btnErrorBack" type="button">Tilbage til spejlet</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheets -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <section class="sheet" id="sheetPicks" aria-label="Dine favoritter" hidden>
+    <header class="sheet-head">
+      <h2>Dine favoritter</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Luk"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <ul class="picks" id="picksList"></ul>
+    <p class="sheet-empty" id="picksEmpty">Swipe til højre på et klip, eller tryk på hjertet, for at gemme det her.</p>
+  </section>
+
+  <section class="sheet" id="sheetColour" aria-label="Hårfarve" hidden>
+    <header class="sheet-head">
+      <h2>Hårfarve</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Luk"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <div class="swatches" id="swatches" role="radiogroup" aria-label="Hårfarve"></div>
+    <p class="sheet-note">Naturlig beholder din egen farve på AI-fotoet.</p>
+  </section>
+
+  <section class="sheet" id="sheetDetail" aria-labelledby="detailName" hidden>
+    <header class="sheet-head">
+      <h2 id="detailName"></h2>
+      <button class="icon-btn" type="button" data-close aria-label="Luk"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <p class="detail-about" id="detailAbout"></p>
+    <dl class="detail-facts">
+      <div><dt>Pris</dt><dd id="detailPrice"></dd></div>
+      <div><dt>Tid i stolen</dt><dd id="detailTime"></dd></div>
+      <div><dt>Vedligehold</dt><dd id="detailUpkeep"></dd></div>
+    </dl>
+    <div class="detail-actions">
+      <button class="btn btn-gilt" id="btnDetailRender" type="button">Lav AI-foto</button>
+      <button class="btn btn-ghost" id="btnDetailKeep" type="button">Gem</button>
+    </div>
+  </section>
+
+  <input type="file" id="photoInput" accept="image/*" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
