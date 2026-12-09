@@ -9,10 +9,7 @@ export const SHOP = {
   bookingUrl: '',
   // The mirror is a member perk. AI photos are counted per phone per month
   // (a concept demo: nothing is checked on the server).
-  membership: {
-    name: 'Klubben',
-    aiPhotosPerMonth: 3,
-  },
+  membership: null,
 };
 
 // `prompt` is what the AI is told; null means "keep the person's own colour".
